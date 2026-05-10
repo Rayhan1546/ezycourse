@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(rtk ls *)",
+      "Bash(mkdir -p /Users/bs00879/Desktop/personal/ezycourse/lib/presentation/navigation /Users/bs00879/Desktop/personal/ezycourse/lib/presentation/feature /Users/bs00879/Desktop/personal/ezycourse/lib/presentation/theme /Users/bs00879/Desktop/personal/ezycourse/lib/domain /Users/bs00879/Desktop/personal/ezycourse/lib/data /Users/bs00879/Desktop/personal/ezycourse/lib/core)",
+      "Bash(rtk read *)",
+      "Bash(rtk grep *)",
+      "WebFetch(domain:www.figma.com)"
+    ]
+  }
+}
