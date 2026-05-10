@@ -44,9 +44,7 @@ class AppComponentThemes {
   static CardThemeData lightCardTheme() {
     return CardThemeData(
       elevation: 1,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       color: AppColors.lightCardBackground,
       shadowColor: Colors.black12,
       margin: const EdgeInsets.symmetric(vertical: 6, horizontal: 0),
@@ -56,9 +54,7 @@ class AppComponentThemes {
   static CardThemeData darkCardTheme() {
     return CardThemeData(
       elevation: 0,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       color: AppColors.darkCardBackground,
       shadowColor: Colors.transparent,
       margin: const EdgeInsets.symmetric(vertical: 6, horizontal: 0),
@@ -93,11 +89,6 @@ class AppComponentThemes {
         borderRadius: BorderRadius.circular(10),
         borderSide: BorderSide(color: colorScheme.error, width: 1.5),
       ),
-      labelStyle: const TextStyle(color: AppColors.grey600, fontSize: 14),
-      hintStyle: const TextStyle(color: AppColors.grey500, fontSize: 14),
-      iconColor: AppColors.grey500,
-      suffixIconColor: AppColors.grey500,
-      prefixIconColor: AppColors.grey500,
     );
   }
 
@@ -164,10 +155,7 @@ class AppComponentThemes {
       unselectedLabelColor: isDark ? AppColors.grey400 : AppColors.grey600,
       indicatorColor: AppColors.primary,
       indicatorSize: TabBarIndicatorSize.label,
-      labelStyle: const TextStyle(
-        fontWeight: FontWeight.w600,
-        fontSize: 13,
-      ),
+      labelStyle: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
       unselectedLabelStyle: const TextStyle(
         fontWeight: FontWeight.normal,
         fontSize: 13,
@@ -180,9 +168,7 @@ class AppComponentThemes {
     return DialogThemeData(
       backgroundColor: colorScheme.surface,
       elevation: 8,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       titleTextStyle: const TextStyle(
         fontSize: 18,
         fontWeight: FontWeight.w700,
@@ -237,9 +223,7 @@ class AppComponentThemes {
         return Colors.transparent;
       }),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
-      side: BorderSide(
-        color: isDark ? AppColors.grey600 : AppColors.grey400,
-      ),
+      side: BorderSide(color: isDark ? AppColors.grey600 : AppColors.grey400),
     );
   }
 

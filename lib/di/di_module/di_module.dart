@@ -23,6 +23,12 @@ class DIModule {
     _getIt.registerFactory<T>(() => instance);
   }
 
+  void registerLazySingletonFunc<T extends Object>(T Function() factory) {
+    if (!_getIt.isRegistered<T>()) {
+      _getIt.registerLazySingleton<T>(factory);
+    }
+  }
+
   void disposeViewModel<T extends Object>() {
     if (_getIt.isRegistered<T>()) {
       _getIt.unregister<T>();

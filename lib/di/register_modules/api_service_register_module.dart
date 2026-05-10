@@ -1,7 +1,21 @@
+import 'package:ezycourse/data/datasource/local/secure_storage/secure_token_manager.dart';
+import 'package:ezycourse/data/datasource/remote/api_client/ezycourse_api_client.dart';
+import 'package:ezycourse/data/datasource/remote/api_service/login_api_service/login_api_service.dart';
+import 'package:ezycourse/data/datasource/remote/api_service/login_api_service/login_api_service_impl.dart';
 import 'package:ezycourse/di/di_module/di_module.dart';
 
 class ApiServiceRegisterModule {
   final diModule = DIModule();
 
-  Future<void> registerApiServices() async {}
+  Future<void> registerApiServices() async {
+    diModule.registerLazySingletonFunc<EzyCourseApiClient>(
+      () => EzyCourseApiClient(
+        secureTokenManager: locator.get<SecureTokenManager>(),
+      ),
+    );
+
+    diModule.registerLazySingletonFunc<LoginApiService>(
+      () => LoginApiServiceImpl(locator.get<EzyCourseApiClient>()),
+    );
+  }
 }

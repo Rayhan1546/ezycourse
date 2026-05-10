@@ -1,7 +1,14 @@
+import 'package:ezycourse/data/datasource/remote/api_service/login_api_service/login_api_service.dart';
+import 'package:ezycourse/data/repositories/login_repository_impl.dart';
 import 'package:ezycourse/di/di_module/di_module.dart';
+import 'package:ezycourse/domain/repositories/login_repository.dart';
 
 class RepositoriesRegisterModule {
   final diModule = DIModule();
 
-  Future<void> registerRepositories() async {}
+  Future<void> registerRepositories() async {
+    diModule.registerLazySingletonFunc<LoginRepository>(
+      () => LoginRepositoryImpl(locator.get<LoginApiService>()),
+    );
+  }
 }
