@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 class AppColors {
   // Brand
-  static const Color primary = Color(0xFF1B3D5C);
+  static const Color primary = Color(0xFF023D45);
   static const Color primaryDark = Color(0xFF122A40);
   static const Color primaryLight = Color(0xFF2A5278);
   static const Color accent = Color(0xFFD4E157);
@@ -15,7 +15,7 @@ class AppColors {
   static const Color lightSecondary = accent;
   static const Color lightSecondaryContainer = Color(0xFFF3F7C2);
   static const Color lightOnSecondary = Color(0xFF1A1A1A);
-  static const Color lightBackground = Color(0xFFF5F7FA);
+  static const Color lightBackground = Color(0xFFFFFFFF);
   static const Color lightSurface = Color(0xFFFFFFFF);
   static const Color lightOnSurface = Color(0xFF1A1A1A);
   static const Color lightError = Color(0xFFD32F2F);

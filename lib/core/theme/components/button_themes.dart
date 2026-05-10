@@ -8,8 +8,10 @@ class AppButtonThemes {
       style: ElevatedButton.styleFrom(
         elevation: 0,
         backgroundColor: AppColors.accent,
-        foregroundColor: AppColors.grey900,
-        minimumSize: const Size(double.infinity, 50),
+        foregroundColor: AppColors.primaryDark,
+        disabledBackgroundColor: AppColors.accent.withAlpha(100),
+        disabledForegroundColor: AppColors.primaryDark.withAlpha(120),
+        minimumSize: const Size(double.infinity, 52),
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(30),

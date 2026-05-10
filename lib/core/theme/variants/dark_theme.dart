@@ -1,8 +1,8 @@
+import 'package:ezycourse/core/theme/colors/app_colors.dart';
+import 'package:ezycourse/core/theme/components/button_themes.dart';
+import 'package:ezycourse/core/theme/components/component_themes.dart';
+import 'package:ezycourse/core/theme/typography/text_themes.dart';
 import 'package:flutter/material.dart';
-import '../colors/app_colors.dart';
-import '../typography/text_themes.dart';
-import '../components/button_themes.dart';
-import '../components/component_themes.dart';
 
 class DarkTheme {
   static ThemeData themeData() {
@@ -46,12 +46,14 @@ class DarkTheme {
       elevatedButtonTheme: AppButtonThemes.elevatedButtonTheme(colorScheme),
       outlinedButtonTheme: AppButtonThemes.outlinedButtonTheme(colorScheme),
       textButtonTheme: AppButtonThemes.textButtonTheme(colorScheme),
-      floatingActionButtonTheme:
-          AppButtonThemes.floatingActionButtonTheme(colorScheme),
+      floatingActionButtonTheme: AppButtonThemes.floatingActionButtonTheme(
+        colorScheme,
+      ),
       appBarTheme: AppComponentThemes.darkAppBarTheme(colorScheme),
       cardTheme: AppComponentThemes.darkCardTheme(),
-      inputDecorationTheme:
-          AppComponentThemes.darkInputDecorationTheme(colorScheme),
+      inputDecorationTheme: AppComponentThemes.darkInputDecorationTheme(
+        colorScheme,
+      ),
       checkboxTheme: AppComponentThemes.checkboxTheme(colorScheme, true),
       radioTheme: AppComponentThemes.radioTheme(colorScheme, true),
       switchTheme: AppComponentThemes.switchTheme(colorScheme, true),
@@ -61,8 +63,10 @@ class DarkTheme {
       dialogTheme: AppComponentThemes.dialogTheme(colorScheme),
       bottomSheetTheme: AppComponentThemes.bottomSheetTheme(colorScheme),
       snackBarTheme: AppComponentThemes.snackBarTheme(true),
-      bottomNavigationBarTheme:
-          AppComponentThemes.bottomNavigationBarTheme(colorScheme, true),
+      bottomNavigationBarTheme: AppComponentThemes.bottomNavigationBarTheme(
+        colorScheme,
+        true,
+      ),
     );
   }
 }
