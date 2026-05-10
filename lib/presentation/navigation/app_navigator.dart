@@ -1,3 +1,4 @@
+import 'package:ezycourse/presentation/navigation/routes_config.dart';
 import 'package:go_router/go_router.dart';
 
 class AppNavigator {
@@ -19,6 +20,8 @@ class AppNavigator {
   static void init(GoRouter router) {
     _instance ??= AppNavigator._(router);
   }
+
+  void navigateToLogin() => _router.goNamed(AppRoutes.login);
 
   void back() => _router.pop();
 

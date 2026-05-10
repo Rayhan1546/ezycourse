@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:ezycourse/presentation/theme/variants/dark_theme.dart';
-import 'package:ezycourse/presentation/theme/variants/light_theme.dart';
+import 'package:ezycourse/core/theme/variants/dark_theme.dart';
+import 'package:ezycourse/core/theme/variants/light_theme.dart';
 
 abstract class AppTheme {
   ThemeData get themeData;

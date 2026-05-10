@@ -13,8 +13,8 @@ class _Paths {
 }
 
 
-class _AppRoutes {
-  _AppRoutes._();
+class AppRoutes {
+  AppRoutes._();
 
   static const String splash = 'splash';
   static const String login = 'login';

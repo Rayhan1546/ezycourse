@@ -1,7 +1,7 @@
+import 'package:ezycourse/core/theme/app_theme.dart';
 import 'package:ezycourse/di/di_module/injection_container.dart';
 import 'package:ezycourse/presentation/navigation/app_navigator.dart';
 import 'package:ezycourse/presentation/navigation/routes_config.dart';
-import 'package:ezycourse/presentation/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 
 void main() async {
@@ -17,10 +17,9 @@ class EzyCourseApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp.router(
-      title: 'EzyCourse',
       debugShowCheckedModeBanner: false,
       theme: AppTheme(Brightness.light).themeData,
-      darkTheme: AppTheme(Brightness.dark).themeData,
+      darkTheme: AppTheme(Brightness.light).themeData,
       themeMode: ThemeMode.system,
       routerConfig: routerConfig,
     );

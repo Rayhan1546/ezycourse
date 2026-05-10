@@ -71,62 +71,70 @@ class AppComponentThemes {
   ) {
     return InputDecorationTheme(
       filled: true,
-      fillColor: AppColors.grey100,
+      fillColor: AppColors.lightSurface,
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(10),
         borderSide: const BorderSide(color: AppColors.grey300),
       ),
       enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(10),
         borderSide: const BorderSide(color: AppColors.grey300),
       ),
       focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(10),
         borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
       ),
       errorBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(10),
         borderSide: BorderSide(color: colorScheme.error),
       ),
       focusedErrorBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(10),
         borderSide: BorderSide(color: colorScheme.error, width: 1.5),
       ),
       labelStyle: const TextStyle(color: AppColors.grey600, fontSize: 14),
       hintStyle: const TextStyle(color: AppColors.grey500, fontSize: 14),
+      iconColor: AppColors.grey500,
+      suffixIconColor: AppColors.grey500,
+      prefixIconColor: AppColors.grey500,
     );
   }
 
   static InputDecorationTheme darkInputDecorationTheme(
     ColorScheme colorScheme,
   ) {
+    const labelAndHintColor = Color(0xFFB0BEC5);
+
     return InputDecorationTheme(
       filled: true,
-      fillColor: const Color(0xFF243B55),
+      fillColor: const Color(0xFF1E4060),
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(8),
-        borderSide: const BorderSide(color: AppColors.grey700),
+        borderRadius: BorderRadius.circular(10),
+        borderSide: BorderSide.none,
       ),
       enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(8),
-        borderSide: const BorderSide(color: AppColors.grey700),
+        borderRadius: BorderRadius.circular(10),
+        borderSide: BorderSide.none,
       ),
       focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(10),
         borderSide: const BorderSide(color: AppColors.accent, width: 1.5),
       ),
       errorBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(10),
         borderSide: BorderSide(color: colorScheme.error),
       ),
       focusedErrorBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(10),
         borderSide: BorderSide(color: colorScheme.error, width: 1.5),
       ),
-      labelStyle: const TextStyle(color: AppColors.grey400, fontSize: 14),
-      hintStyle: const TextStyle(color: AppColors.grey500, fontSize: 14),
+      labelStyle: const TextStyle(color: labelAndHintColor, fontSize: 14),
+      hintStyle: const TextStyle(color: labelAndHintColor, fontSize: 14),
+      iconColor: labelAndHintColor,
+      suffixIconColor: labelAndHintColor,
+      prefixIconColor: labelAndHintColor,
     );
   }
 
