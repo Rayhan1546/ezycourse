@@ -26,7 +26,7 @@ class LightTheme {
       onErrorContainer: Color(0xFF410002),
       surface: AppColors.lightSurface,
       onSurface: AppColors.lightOnSurface,
-      onSurfaceVariant: AppColors.grey600,
+      onSurfaceVariant: AppColors.grey500,
       outline: AppColors.grey300,
       outlineVariant: AppColors.grey200,
       shadow: Colors.black,

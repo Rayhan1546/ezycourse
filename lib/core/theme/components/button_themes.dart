@@ -8,13 +8,13 @@ class AppButtonThemes {
       style: ElevatedButton.styleFrom(
         elevation: 0,
         backgroundColor: AppColors.accent,
-        foregroundColor: AppColors.primaryDark,
+        foregroundColor: AppColors.primary,
         disabledBackgroundColor: AppColors.accent.withAlpha(100),
-        disabledForegroundColor: AppColors.primaryDark.withAlpha(120),
-        minimumSize: const Size(double.infinity, 52),
+        disabledForegroundColor: AppColors.primary.withAlpha(120),
+        minimumSize: const Size(double.infinity, 50),
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(30),
+          borderRadius: BorderRadius.circular(10),
         ),
         textStyle: const TextStyle(
           fontWeight: FontWeight.w700,
@@ -82,12 +82,10 @@ class AppButtonThemes {
     ColorScheme colorScheme,
   ) {
     return FloatingActionButtonThemeData(
-      backgroundColor: colorScheme.primary,
+      backgroundColor: AppColors.primary,
       foregroundColor: Colors.white,
-      elevation: 4,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
-      ),
+      elevation: 0,
+      shape: const CircleBorder(),
     );
   }
 }

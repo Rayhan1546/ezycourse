@@ -7,6 +7,7 @@ class AppComponentThemes {
   static AppBarTheme lightAppBarTheme(ColorScheme colorScheme) {
     return AppBarTheme(
       elevation: 0,
+      scrolledUnderElevation: 0,
       backgroundColor: AppColors.primary,
       foregroundColor: Colors.white,
       centerTitle: false,
@@ -17,8 +18,8 @@ class AppComponentThemes {
         fontWeight: FontWeight.w600,
         letterSpacing: 0.2,
       ),
-      iconTheme: const IconThemeData(color: Colors.white),
-      actionsIconTheme: const IconThemeData(color: Colors.white),
+      iconTheme: const IconThemeData(color: Colors.white, size: 24),
+      actionsIconTheme: const IconThemeData(color: Colors.white, size: 24),
     );
   }
 
@@ -43,11 +44,14 @@ class AppComponentThemes {
   // --- Cards ---
   static CardThemeData lightCardTheme() {
     return CardThemeData(
-      elevation: 1,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      elevation: 0,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(8),
+        side: const BorderSide(color: AppColors.grey200),
+      ),
       color: AppColors.lightCardBackground,
-      shadowColor: Colors.black12,
-      margin: const EdgeInsets.symmetric(vertical: 6, horizontal: 0),
+      shadowColor: Colors.transparent,
+      margin: const EdgeInsets.symmetric(vertical: 4, horizontal: 0),
     );
   }
 
@@ -67,28 +71,32 @@ class AppComponentThemes {
   ) {
     return InputDecorationTheme(
       filled: true,
-      fillColor: AppColors.lightSurface,
+      fillColor: Colors.white,
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(8),
         borderSide: const BorderSide(color: AppColors.grey300),
       ),
       enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(8),
         borderSide: const BorderSide(color: AppColors.grey300),
       ),
       focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(8),
         borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
       ),
       errorBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(8),
         borderSide: BorderSide(color: colorScheme.error),
       ),
       focusedErrorBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(8),
         borderSide: BorderSide(color: colorScheme.error, width: 1.5),
       ),
+      hintStyle: const TextStyle(color: AppColors.grey400, fontSize: 14),
+      labelStyle: const TextStyle(color: AppColors.grey600, fontSize: 14),
+      suffixIconColor: AppColors.grey400,
+      prefixIconColor: AppColors.grey400,
     );
   }
 
@@ -137,14 +145,17 @@ class AppComponentThemes {
     return BottomNavigationBarThemeData(
       backgroundColor: isDark ? AppColors.darkSurface : Colors.white,
       selectedItemColor: AppColors.primary,
-      unselectedItemColor: AppColors.grey500,
-      elevation: 8,
+      unselectedItemColor: AppColors.grey400,
+      elevation: 0,
       type: BottomNavigationBarType.fixed,
       selectedLabelStyle: const TextStyle(
-        fontSize: 11,
+        fontSize: 12,
         fontWeight: FontWeight.w600,
       ),
-      unselectedLabelStyle: const TextStyle(fontSize: 11),
+      unselectedLabelStyle: const TextStyle(
+        fontSize: 12,
+        fontWeight: FontWeight.normal,
+      ),
     );
   }
 
@@ -152,9 +163,11 @@ class AppComponentThemes {
   static TabBarThemeData tabBarTheme(ColorScheme colorScheme, bool isDark) {
     return TabBarThemeData(
       labelColor: AppColors.primary,
-      unselectedLabelColor: isDark ? AppColors.grey400 : AppColors.grey600,
+      unselectedLabelColor: isDark ? AppColors.grey400 : AppColors.grey500,
       indicatorColor: AppColors.primary,
-      indicatorSize: TabBarIndicatorSize.label,
+      dividerColor: isDark ? AppColors.grey700 : AppColors.grey200,
+      indicatorSize: TabBarIndicatorSize.tab,
+      tabAlignment: TabAlignment.start,
       labelStyle: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
       unselectedLabelStyle: const TextStyle(
         fontWeight: FontWeight.normal,
@@ -166,17 +179,18 @@ class AppComponentThemes {
   // --- Dialog ---
   static DialogThemeData dialogTheme(ColorScheme colorScheme) {
     return DialogThemeData(
-      backgroundColor: colorScheme.surface,
-      elevation: 8,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      backgroundColor: Colors.white,
+      elevation: 4,
+      shadowColor: Colors.black26,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       titleTextStyle: const TextStyle(
-        fontSize: 18,
+        fontSize: 16,
         fontWeight: FontWeight.w700,
         color: AppColors.grey900,
       ),
       contentTextStyle: const TextStyle(
         fontSize: 14,
-        color: AppColors.grey700,
+        color: AppColors.grey600,
         height: 1.5,
       ),
     );

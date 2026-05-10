@@ -10,14 +10,15 @@ class AppColors {
 
   // Light theme
   static const Color lightPrimary = primary;
-  static const Color lightPrimaryContainer = Color(0xFFCFE0F0);
+  static const Color lightPrimaryContainer = Color(0xFFB2DFDB);
   static const Color lightOnPrimary = Color(0xFFFFFFFF);
   static const Color lightSecondary = accent;
   static const Color lightSecondaryContainer = Color(0xFFF3F7C2);
   static const Color lightOnSecondary = Color(0xFF1A1A1A);
-  static const Color lightBackground = Color(0xFFFFFFFF);
+  static const Color lightBackground = Color(0xFFF5F5F5);
   static const Color lightSurface = Color(0xFFFFFFFF);
   static const Color lightOnSurface = Color(0xFF1A1A1A);
+  static const Color lightSurfaceVariant = Color(0xFFF5F5F5);
   static const Color lightError = Color(0xFFD32F2F);
   static const Color lightOnError = Color(0xFFFFFFFF);
 
