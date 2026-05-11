@@ -1,3 +1,4 @@
+import 'package:ezycourse/core/theme/colors/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class AppPrimaryButton extends StatelessWidget {
@@ -35,8 +36,12 @@ class AppPrimaryButton extends StatelessWidget {
               child: CircularProgressIndicator(strokeWidth: 2.5),
             ),
             const SizedBox(width: 10),
-            Text(loadingText ?? 'Please wait',
-                style: textTheme.labelLarge),
+            Text(
+              loadingText ?? 'Please wait',
+              style: textTheme.labelLarge?.copyWith(
+                color: Theme.of(context).colorScheme.primary,
+              ),
+            ),
           ],
         ),
       );
@@ -52,7 +57,12 @@ class AppPrimaryButton extends StatelessWidget {
             Icon(leadingIcon, size: 20),
             const SizedBox(width: 8),
           ],
-          Text(label, style: textTheme.labelLarge),
+          Text(
+            label,
+            style: textTheme.labelLarge?.copyWith(
+              color: Theme.of(context).colorScheme.primary,
+            ),
+          ),
         ],
       ),
     );

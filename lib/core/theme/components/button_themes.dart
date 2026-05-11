@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import '../colors/app_colors.dart';
 
 class AppButtonThemes {
-  // Primary CTA — lime-yellow pill button (Login, etc.)
   static ElevatedButtonThemeData elevatedButtonTheme(ColorScheme colorScheme) {
     return ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
@@ -25,7 +24,6 @@ class AppButtonThemes {
     );
   }
 
-  // Secondary — outlined with primary color (Post button style)
   static OutlinedButtonThemeData outlinedButtonTheme(ColorScheme colorScheme) {
     return OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
@@ -43,7 +41,6 @@ class AppButtonThemes {
     );
   }
 
-  // Text button — e.g. CREATE, Close actions
   static TextButtonThemeData textButtonTheme(ColorScheme colorScheme) {
     return TextButtonThemeData(
       style: TextButton.styleFrom(
@@ -61,7 +58,6 @@ class AppButtonThemes {
     );
   }
 
-  // Dark filled button — Post/Send actions
   static ButtonStyle darkFilledButtonStyle() {
     return ElevatedButton.styleFrom(
       backgroundColor: AppColors.primary,

@@ -1,5 +1,7 @@
+import 'package:dio/dio.dart';
 import 'package:ezycourse/data/datasource/remote/api_client/ezycourse_api_client.dart';
 import 'package:ezycourse/data/datasource/remote/api_service/login_api_service/login_api_service.dart';
+import 'package:ezycourse/data/dtos/login/login_response_dto.dart';
 
 class LoginApiServiceImpl implements LoginApiService {
   final EzyCourseApiClient _ezyCourseApiClient;
@@ -7,8 +9,14 @@ class LoginApiServiceImpl implements LoginApiService {
   LoginApiServiceImpl(this._ezyCourseApiClient);
 
   @override
-  Future<void> login({required String email, required String password}) {
-    // TODO: implement login
-    throw UnimplementedError();
+  Future<LoginResponseDto> login({
+    required String email,
+    required String password,
+  }) async {
+    final data = await _ezyCourseApiClient.post<Map<String, dynamic>>(
+      'student/auth/login',
+      data: FormData.fromMap({'email': email, 'password': password}),
+    );
+    return LoginResponseDto.fromJson(data);
   }
 }

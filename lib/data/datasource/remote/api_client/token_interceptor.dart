@@ -13,8 +13,8 @@ class TokenInterceptor extends Interceptor {
   ) async {
     final token = await tokenManager.getValue();
 
-    if (token?.accessToken != null && token!.accessToken!.isNotEmpty) {
-      options.headers['Authorization'] = 'Bearer ${token.accessToken}';
+    if (token != null && token.isAuthenticated) {
+      options.headers['Authorization'] = token.bearerToken;
     }
 
     handler.next(options);

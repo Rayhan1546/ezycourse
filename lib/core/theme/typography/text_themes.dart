@@ -6,60 +6,60 @@ class AppTextThemes {
       displayLarge: TextStyle(
         fontSize: 28,
         fontWeight: FontWeight.bold,
-        color: colorScheme.onSurface,
+        color: colorScheme.onPrimary,
         letterSpacing: -0.5,
       ),
       displayMedium: TextStyle(
         fontSize: 24,
         fontWeight: FontWeight.bold,
-        color: colorScheme.onSurface,
+        color: colorScheme.onPrimary,
         letterSpacing: -0.25,
       ),
       displaySmall: TextStyle(
         fontSize: 20,
         fontWeight: FontWeight.bold,
-        color: colorScheme.onSurface,
+        color: colorScheme.onPrimary,
       ),
       headlineLarge: TextStyle(
         fontSize: 22,
         fontWeight: FontWeight.w700,
-        color: colorScheme.onSurface,
+        color: colorScheme.onPrimary,
       ),
       headlineMedium: TextStyle(
         fontSize: 18,
         fontWeight: FontWeight.w600,
-        color: colorScheme.onSurface,
+        color: colorScheme.onPrimary,
       ),
       headlineSmall: TextStyle(
         fontSize: 16,
         fontWeight: FontWeight.w600,
-        color: colorScheme.onSurface,
+        color: colorScheme.onPrimary,
       ),
       titleLarge: TextStyle(
         fontSize: 16,
         fontWeight: FontWeight.w600,
-        color: colorScheme.onSurface,
+        color: colorScheme.onPrimary,
       ),
       titleMedium: TextStyle(
         fontSize: 14,
         fontWeight: FontWeight.w500,
-        color: colorScheme.onSurface,
+        color: colorScheme.onPrimary,
       ),
       titleSmall: TextStyle(
         fontSize: 12,
         fontWeight: FontWeight.w500,
-        color: colorScheme.onSurface,
+        color: colorScheme.onPrimary,
       ),
       bodyLarge: TextStyle(
         fontSize: 15,
         fontWeight: FontWeight.normal,
-        color: colorScheme.onSurface,
+        color: colorScheme.onPrimary,
         height: 1.5,
       ),
       bodyMedium: TextStyle(
         fontSize: 14,
         fontWeight: FontWeight.normal,
-        color: colorScheme.onSurface,
+        color: colorScheme.onPrimary,
         height: 1.4,
       ),
       bodySmall: TextStyle(
@@ -71,13 +71,13 @@ class AppTextThemes {
       labelLarge: TextStyle(
         fontSize: 14,
         fontWeight: FontWeight.w600,
-        color: colorScheme.onSurface,
+        color: colorScheme.onPrimary,
         letterSpacing: 0.1,
       ),
       labelMedium: TextStyle(
         fontSize: 12,
         fontWeight: FontWeight.w500,
-        color: colorScheme.onSurface,
+        color: colorScheme.onPrimary,
       ),
       labelSmall: TextStyle(
         fontSize: 11,

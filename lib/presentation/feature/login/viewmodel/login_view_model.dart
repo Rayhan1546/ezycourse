@@ -10,7 +10,10 @@ class LoginViewModel extends Cubit<LoginState> {
   Future<void> login({required String email, required String password}) async {
     emit(LoginLoading());
     try {
-      await _loginRepository.login(email: email, password: password);
+      await _loginRepository.login(
+        email: email.trim(),
+        password: password.trim(),
+      );
       emit(LoginSuccess());
     } catch (e) {
       emit(LoginFailure(e.toString()));

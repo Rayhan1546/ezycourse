@@ -71,32 +71,48 @@ class AppComponentThemes {
   ) {
     return InputDecorationTheme(
       filled: true,
-      fillColor: Colors.white,
-      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+      fillColor: Colors.white.withOpacity(0.08),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 18),
+      hintStyle: TextStyle(
+        color: Colors.white.withOpacity(0.55),
+        fontSize: 16,
+        fontWeight: FontWeight.w400,
+      ),
+      labelStyle: TextStyle(
+        color: Colors.white.withOpacity(0.7),
+        fontSize: 15,
+        fontWeight: FontWeight.w500,
+      ),
+      floatingLabelStyle: const TextStyle(
+        color: Colors.white,
+        fontSize: 15,
+        fontWeight: FontWeight.w500,
+      ),
+      prefixIconColor: Colors.white54,
+      suffixIconColor: Colors.white54,
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(8),
-        borderSide: const BorderSide(color: AppColors.grey300),
+        borderRadius: BorderRadius.circular(14),
+        borderSide: BorderSide(color: Colors.white.withOpacity(0.12), width: 1),
       ),
       enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(8),
-        borderSide: const BorderSide(color: AppColors.grey300),
+        borderRadius: BorderRadius.circular(14),
+        borderSide: BorderSide(color: Colors.white.withOpacity(0.12), width: 1),
       ),
       focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(8),
-        borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
+        borderRadius: BorderRadius.circular(14),
+        borderSide: BorderSide(
+          color: AppColors.accent.withOpacity(0.9),
+          width: 1.5,
+        ),
       ),
       errorBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(8),
-        borderSide: BorderSide(color: colorScheme.error),
+        borderRadius: BorderRadius.circular(14),
+        borderSide: BorderSide(color: colorScheme.error, width: 1.2),
       ),
       focusedErrorBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(14),
         borderSide: BorderSide(color: colorScheme.error, width: 1.5),
       ),
-      hintStyle: const TextStyle(color: AppColors.grey400, fontSize: 14),
-      labelStyle: const TextStyle(color: AppColors.grey600, fontSize: 14),
-      suffixIconColor: AppColors.grey400,
-      prefixIconColor: AppColors.grey400,
     );
   }
 
