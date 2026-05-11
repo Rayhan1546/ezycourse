@@ -1,6 +1,6 @@
 import 'package:ezycourse/core/theme/colors/app_colors.dart';
-import 'package:ezycourse/data/datasource/local/secure_storage/secure_token_manager.dart';
 import 'package:ezycourse/di/di_module/di_module.dart';
+import 'package:ezycourse/domain/repositories/auth_repository.dart';
 import 'package:ezycourse/presentation/feature/newsfeed/binding/newsfeed_binding.dart';
 import 'package:ezycourse/presentation/feature/newsfeed/viewmodel/newsfeed_states.dart';
 import 'package:ezycourse/presentation/feature/newsfeed/viewmodel/newsfeed_view_model.dart';
@@ -33,9 +33,14 @@ class _NewsfeedScreenState extends State<NewsfeedScreen> {
   }
 
   Future<void> _handleLogout() async {
-    final tokenManager = locator.get<SecureTokenManager>();
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (_) => const _LogoutDialog(),
+    );
 
-    await tokenManager.delete();
+    if (confirmed != true || !mounted) return;
+
+    await locator.get<AuthRepository>().logout();
 
     if (mounted) {
       AppNavigator().navigateToLogin();
@@ -92,7 +97,11 @@ class _NewsfeedScreenState extends State<NewsfeedScreen> {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Icon(Icons.error_outline, size: 48, color: AppColors.grey400),
+                    const Icon(
+                      Icons.error_outline,
+                      size: 48,
+                      color: AppColors.grey400,
+                    ),
                     const SizedBox(height: 16),
                     Text(
                       'Failed to load posts',
@@ -101,12 +110,15 @@ class _NewsfeedScreenState extends State<NewsfeedScreen> {
                     const SizedBox(height: 8),
                     Text(
                       state.message,
-                      style: theme.textTheme.bodySmall?.copyWith(color: AppColors.grey500),
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: AppColors.grey500,
+                      ),
                       textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: 16),
                     ElevatedButton(
-                      onPressed: () => context.read<NewsfeedViewModel>().getPosts(),
+                      onPressed: () =>
+                          context.read<NewsfeedViewModel>().getPosts(),
                       child: const Text('Retry'),
                     ),
                   ],
@@ -116,9 +128,7 @@ class _NewsfeedScreenState extends State<NewsfeedScreen> {
 
             if (state is NewsfeedLoaded) {
               if (state.posts.isEmpty) {
-                return const Center(
-                  child: Text('No posts yet'),
-                );
+                return const Center(child: Text('No posts yet'));
               }
 
               return RefreshIndicator(
@@ -258,7 +268,7 @@ class _NavBarItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final color = isActive ? AppColors.primary : AppColors.grey500;
-    
+
     return InkWell(
       onTap: onTap,
       child: Column(
@@ -272,6 +282,69 @@ class _NavBarItem extends StatelessWidget {
               color: color,
               fontSize: 12,
               fontWeight: isActive ? FontWeight.w600 : FontWeight.normal,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _LogoutDialog extends StatelessWidget {
+  const _LogoutDialog();
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
+    return Dialog(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const SizedBox(height: 24),
+          Text(
+            'Logout',
+            style: TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.bold,
+              color: theme.primaryColor,
+            ),
+          ),
+          const SizedBox(height: 12),
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 24),
+            child: Text(
+              'Are you sure, you want to log out?',
+              textAlign: TextAlign.center,
+              style: TextStyle(color: theme.primaryColor),
+            ),
+          ),
+          const SizedBox(height: 20),
+          const Divider(height: 1),
+          IntrinsicHeight(
+            child: Row(
+              children: [
+                Expanded(
+                  child: TextButton(
+                    onPressed: () => Navigator.of(context).pop(true),
+                    child: Text(
+                      'Yes',
+                      style: TextStyle(color: theme.primaryColor),
+                    ),
+                  ),
+                ),
+                const VerticalDivider(width: 1),
+                Expanded(
+                  child: TextButton(
+                    onPressed: () => Navigator.of(context).pop(false),
+                    child: Text(
+                      'No',
+                      style: TextStyle(color: theme.primaryColor),
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
         ],

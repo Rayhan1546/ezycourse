@@ -6,7 +6,10 @@
       "Bash(rtk read *)",
       "Bash(rtk grep *)",
       "WebFetch(domain:www.figma.com)",
-      "Bash(flutter pub *)"
+      "Bash(flutter pub *)",
+      "Bash(rtk tree *)",
+      "Bash(rtk find *)",
+      "Bash(flutter analyze *)"
     ]
   }
 }

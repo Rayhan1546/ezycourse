@@ -1,9 +1,9 @@
-import 'package:ezycourse/domain/repositories/login_repository.dart';
+import 'package:ezycourse/domain/repositories/auth_repository.dart';
 import 'package:ezycourse/presentation/feature/login/viewmodel/login_states.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class LoginViewModel extends Cubit<LoginState> {
-  final LoginRepository _loginRepository;
+  final AuthRepository _loginRepository;
 
   LoginViewModel(this._loginRepository) : super(const LoginInitial());
 
