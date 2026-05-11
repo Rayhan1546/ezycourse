@@ -9,9 +9,7 @@ class _Paths {
   static const String createPost = '/createPost';
   static const String createPoll = '/createPoll';
   static const String comments = '/comments';
-  static const String userProfile = '/userProfile';
 }
-
 
 class AppRoutes {
   AppRoutes._();
@@ -22,6 +20,4 @@ class AppRoutes {
   static const String createPost = 'createPost';
   static const String createPoll = 'createPoll';
   static const String comments = 'comments';
-  static const String userProfile = 'userProfile';
 }
-

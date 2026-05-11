@@ -10,6 +10,18 @@ class CommentRepositoryImpl implements CommentRepository {
   @override
   Future<List<CommentEntity>> getComments(int feedId) async {
     final dtos = await _commentApiService.getComments(feedId);
+
     return dtos.map((dto) => dto.toEntity()).toList();
+  }
+
+  @override
+  Future<void> createComment({
+    required int feedId,
+    required String commentTxt,
+  }) async {
+    await _commentApiService.createComment(
+      feedId: feedId,
+      commentTxt: commentTxt,
+    );
   }
 }

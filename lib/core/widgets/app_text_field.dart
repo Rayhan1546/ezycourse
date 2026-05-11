@@ -16,6 +16,7 @@ class AppTextField extends StatefulWidget {
   final bool readOnly;
   final int maxLines;
   final int? maxLength;
+  final TextStyle? style;
 
   const AppTextField({
     super.key,
@@ -34,6 +35,7 @@ class AppTextField extends StatefulWidget {
     this.readOnly = false,
     this.maxLines = 1,
     this.maxLength,
+    this.style,
   });
 
   @override
@@ -86,6 +88,7 @@ class _AppTextFieldState extends State<AppTextField> {
           readOnly: widget.readOnly,
           maxLines: widget.obscureText ? 1 : widget.maxLines,
           maxLength: widget.maxLength,
+          style: widget.style,
           decoration: InputDecoration(
             hintText: widget.hint,
             prefixIcon: widget.prefixIcon,

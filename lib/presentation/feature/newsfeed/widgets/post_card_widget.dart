@@ -49,6 +49,7 @@ class _PostHeader extends StatelessWidget {
                   post.userName,
                   style: theme.textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.w600,
+                    color: theme.primaryColor,
                   ),
                 ),
                 const SizedBox(height: 2),
@@ -81,7 +82,12 @@ class _PostBody extends StatelessWidget {
         if (post.content.isNotEmpty)
           Padding(
             padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
-            child: Text(post.content, style: theme.textTheme.bodyMedium),
+            child: Text(
+              post.content,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: theme.primaryColor,
+              ),
+            ),
           ),
         if (post.imageUrl != null)
           AspectRatio(

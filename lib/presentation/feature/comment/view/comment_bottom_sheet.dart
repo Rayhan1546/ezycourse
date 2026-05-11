@@ -55,6 +55,13 @@ class _CommentSheetState extends State<_CommentSheet> {
     super.dispose();
   }
 
+  void _onSend() {
+    final text = _commentController.text;
+    if (text.trim().isEmpty) return;
+    _commentController.clear();
+    context.read<CommentViewModel>().createComment(text);
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -73,9 +80,13 @@ class _CommentSheetState extends State<_CommentSheet> {
           const Divider(height: 1),
           Expanded(child: _buildBody(theme)),
           const Divider(height: 1),
-          CommentInputWidget(
-            controller: _commentController,
-            bottomInset: bottomInset,
+          BlocBuilder<CommentViewModel, CommentState>(
+            builder: (context, state) => CommentInputWidget(
+              controller: _commentController,
+              bottomInset: bottomInset,
+              onSend: _onSend,
+              isSubmitting: state is CommentSubmitting,
+            ),
           ),
         ],
       ),
@@ -109,9 +120,9 @@ class _CommentSheetState extends State<_CommentSheet> {
                 ),
                 const SizedBox(height: 16),
                 ElevatedButton(
-                  onPressed: () => context
-                      .read<CommentViewModel>()
-                      .getComments(widget.feedId),
+                  onPressed: () => context.read<CommentViewModel>().getComments(
+                    widget.feedId,
+                  ),
                   child: const Text('Retry'),
                 ),
               ],
@@ -119,8 +130,14 @@ class _CommentSheetState extends State<_CommentSheet> {
           );
         }
 
-        if (state is CommentLoaded) {
-          if (state.comments.isEmpty) {
+        final comments = switch (state) {
+          CommentLoaded(:final comments) => comments,
+          CommentSubmitting(:final comments) => comments,
+          _ => null,
+        };
+
+        if (comments != null) {
+          if (comments.isEmpty) {
             return Center(
               child: Text(
                 'No comments yet. Be the first!',
@@ -133,9 +150,9 @@ class _CommentSheetState extends State<_CommentSheet> {
 
           return ListView.builder(
             padding: const EdgeInsets.symmetric(vertical: 8),
-            itemCount: state.comments.length,
+            itemCount: comments.length,
             itemBuilder: (context, index) {
-              return CommentItemWidget(comment: state.comments[index]);
+              return CommentItemWidget(comment: comments[index]);
             },
           );
         }
