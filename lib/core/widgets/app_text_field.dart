@@ -14,9 +14,11 @@ class AppTextField extends StatefulWidget {
   final Widget? suffixIcon;
   final bool enabled;
   final bool readOnly;
-  final int maxLines;
+  final int? maxLines;
+  final int? minLines;
   final int? maxLength;
   final TextStyle? style;
+  final InputDecoration? decoration;
 
   const AppTextField({
     super.key,
@@ -34,8 +36,10 @@ class AppTextField extends StatefulWidget {
     this.enabled = true,
     this.readOnly = false,
     this.maxLines = 1,
+    this.minLines,
     this.maxLength,
     this.style,
+    this.decoration,
   });
 
   @override
@@ -87,9 +91,10 @@ class _AppTextFieldState extends State<AppTextField> {
           enabled: widget.enabled,
           readOnly: widget.readOnly,
           maxLines: widget.obscureText ? 1 : widget.maxLines,
+          minLines: widget.minLines,
           maxLength: widget.maxLength,
           style: widget.style,
-          decoration: InputDecoration(
+          decoration: (widget.decoration ?? const InputDecoration()).copyWith(
             hintText: widget.hint,
             prefixIcon: widget.prefixIcon,
             suffixIcon: _buildSuffixIcon(),

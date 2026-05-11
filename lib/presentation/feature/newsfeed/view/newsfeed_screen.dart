@@ -32,6 +32,13 @@ class _NewsfeedScreenState extends State<NewsfeedScreen> {
     super.dispose();
   }
 
+  Future<void> _navigateToCreatePost() async {
+    await AppNavigator().navigateToCreatePost();
+    if (mounted) {
+      locator.get<NewsfeedViewModel>().getPosts();
+    }
+  }
+
   Future<void> _handleLogout() async {
     final confirmed = await showDialog<bool>(
       context: context,
@@ -129,7 +136,7 @@ class _NewsfeedScreenState extends State<NewsfeedScreen> {
                 onRefresh: () => context.read<NewsfeedViewModel>().getPosts(),
                 child: Column(
                   children: [
-                    _CreatePostBar(),
+                    _CreatePostBar(onTap: _navigateToCreatePost),
                     Expanded(
                       child: ListView.separated(
                         padding: const EdgeInsets.symmetric(vertical: 8),
@@ -155,6 +162,10 @@ class _NewsfeedScreenState extends State<NewsfeedScreen> {
 }
 
 class _CreatePostBar extends StatelessWidget {
+  final VoidCallback onTap;
+
+  const _CreatePostBar({required this.onTap});
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -169,30 +180,36 @@ class _CreatePostBar extends StatelessWidget {
           ),
           const SizedBox(width: 12),
           Expanded(
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-              decoration: BoxDecoration(
-                color: AppColors.grey100,
-                borderRadius: BorderRadius.circular(24),
-              ),
-              child: const Text(
-                'Write Something here...',
-                style: TextStyle(color: AppColors.grey400),
+            child: GestureDetector(
+              onTap: onTap,
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                decoration: BoxDecoration(
+                  color: AppColors.grey100,
+                  borderRadius: BorderRadius.circular(24),
+                ),
+                child: const Text(
+                  'Write Something here...',
+                  style: TextStyle(color: AppColors.grey400),
+                ),
               ),
             ),
           ),
           const SizedBox(width: 12),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-            decoration: BoxDecoration(
-              color: AppColors.primary,
-              borderRadius: BorderRadius.circular(4),
-            ),
-            child: const Text(
-              'Post',
-              style: TextStyle(
-                color: Colors.white,
-                fontWeight: FontWeight.w600,
+          GestureDetector(
+            onTap: onTap,
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+              decoration: BoxDecoration(
+                color: AppColors.primary,
+                borderRadius: BorderRadius.circular(4),
+              ),
+              child: const Text(
+                'Post',
+                style: TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
             ),
           ),

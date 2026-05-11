@@ -25,6 +25,8 @@ class AppNavigator {
 
   void navigateToNewsfeed() => _router.goNamed(AppRoutes.newsFeed);
 
+  Future<void> navigateToCreatePost() => _router.pushNamed(AppRoutes.createPost);
+
   void back() => _router.pop();
 
   bool canGoBack() => _router.canPop();
