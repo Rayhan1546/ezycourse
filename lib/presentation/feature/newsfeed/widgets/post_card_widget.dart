@@ -1,5 +1,6 @@
 import 'package:ezycourse/core/theme/colors/app_colors.dart';
-import 'package:ezycourse/domain/entities/post_entity.dart';
+import 'package:ezycourse/domain/entities/newsfeed/post_entity.dart';
+import 'package:ezycourse/presentation/feature/comment/view/comment_bottom_sheet.dart';
 import 'package:flutter/material.dart';
 
 class PostCardWidget extends StatelessWidget {
@@ -162,7 +163,11 @@ class _PostActions extends StatelessWidget {
           ),
           Expanded(
             child: TextButton.icon(
-              onPressed: () {},
+              onPressed: () => showCommentBottomSheet(
+                context,
+                feedId: post.id,
+                likeCount: post.likeCount,
+              ),
               icon: const Icon(
                 Icons.chat_bubble_outline,
                 size: 18,

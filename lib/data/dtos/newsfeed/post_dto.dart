@@ -1,4 +1,4 @@
-import 'package:ezycourse/domain/entities/post_entity.dart';
+import 'package:ezycourse/domain/entities/newsfeed/post_entity.dart';
 
 class PostDto {
   final int id;

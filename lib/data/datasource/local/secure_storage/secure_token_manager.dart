@@ -1,6 +1,6 @@
 import 'package:ezycourse/data/datasource/local/app_storage_manager.dart';
 import 'package:ezycourse/data/datasource/local/secure_storage/secure_storage.dart';
-import 'package:ezycourse/domain/entities/token_entity.dart';
+import 'package:ezycourse/domain/entities/auth/token_entity.dart';
 
 class SecureTokenManager extends JsonMappableStorageManager<TokenEntity> {
   @override

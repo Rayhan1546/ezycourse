@@ -1,5 +1,5 @@
 import 'package:ezycourse/data/datasource/remote/api_service/newsfeed_api_service/newsfeed_api_service.dart';
-import 'package:ezycourse/domain/entities/post_entity.dart';
+import 'package:ezycourse/domain/entities/newsfeed/post_entity.dart';
 import 'package:ezycourse/domain/repositories/newsfeed_repository.dart';
 
 class NewsfeedRepositoryImpl implements NewsfeedRepository {

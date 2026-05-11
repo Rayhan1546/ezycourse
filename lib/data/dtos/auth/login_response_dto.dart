@@ -1,4 +1,4 @@
-import 'package:ezycourse/domain/entities/token_entity.dart';
+import 'package:ezycourse/domain/entities/auth/token_entity.dart';
 
 class LoginResponseDto {
   final String type;

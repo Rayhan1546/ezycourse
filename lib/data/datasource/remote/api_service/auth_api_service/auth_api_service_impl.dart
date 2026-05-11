@@ -1,7 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:ezycourse/data/datasource/remote/api_client/ezycourse_api_client.dart';
 import 'package:ezycourse/data/datasource/remote/api_service/auth_api_service/auth_api_service.dart';
-import 'package:ezycourse/data/dtos/login/login_response_dto.dart';
+import 'package:ezycourse/data/dtos/auth//login_response_dto.dart';
 import 'package:flutter/foundation.dart';
 
 class AuthApiServiceImpl implements AuthApiService {
