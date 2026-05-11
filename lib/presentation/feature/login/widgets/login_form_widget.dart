@@ -65,61 +65,26 @@ class _LoginFormWidgetState extends State<LoginFormWidget> {
               children: [
                 const _SignInTitle(),
                 const SizedBox(height: 28),
-                Theme(
-                  data: theme.copyWith(
-                    textTheme: theme.textTheme.copyWith(
-                      bodyMedium: const TextStyle(
-                        color: Color(0xFFB0BEC5),
-                        fontSize: 14,
-                      ),
+                Column(
+                  children: [
+                    AppTextField(
+                      label: 'Email',
+                      hint: 'olivia@untitledui.com',
+                      controller: _emailController,
+                      keyboardType: TextInputType.emailAddress,
+                      textInputAction: TextInputAction.next,
+                      enabled: !isLoading,
                     ),
-                    inputDecorationTheme: theme.inputDecorationTheme.copyWith(
-                      fillColor: const Color(0xFF1E4060),
-                      hintStyle: const TextStyle(
-                        color: Color(0xFFB0BEC5),
-                        fontSize: 14,
-                      ),
-                      iconColor: const Color(0xFFB0BEC5),
-                      suffixIconColor: const Color(0xFFB0BEC5),
-                      prefixIconColor: const Color(0xFFB0BEC5),
-                      focusedBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(10),
-                        borderSide: const BorderSide(
-                          color: AppColors.accent,
-                          width: 1.5,
-                        ),
-                      ),
-                      enabledBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(10),
-                        borderSide: BorderSide.none,
-                      ),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(10),
-                        borderSide: BorderSide.none,
-                      ),
+                    const SizedBox(height: 16),
+                    AppTextField(
+                      label: 'Password',
+                      hint: 'Password',
+                      controller: _passwordController,
+                      obscureText: true,
+                      textInputAction: TextInputAction.done,
+                      enabled: !isLoading,
                     ),
-                  ),
-                  child: Column(
-                    children: [
-                      AppTextField(
-                        label: 'Email',
-                        hint: 'olivia@untitledui.com',
-                        controller: _emailController,
-                        keyboardType: TextInputType.emailAddress,
-                        textInputAction: TextInputAction.next,
-                        enabled: !isLoading,
-                      ),
-                      const SizedBox(height: 16),
-                      AppTextField(
-                        label: 'Password',
-                        hint: 'Password',
-                        controller: _passwordController,
-                        obscureText: true,
-                        textInputAction: TextInputAction.done,
-                        enabled: !isLoading,
-                      ),
-                    ],
-                  ),
+                  ],
                 ),
                 const SizedBox(height: 16),
                 _RememberMeRow(
