@@ -23,6 +23,8 @@ class AppNavigator {
 
   void navigateToLogin() => _router.goNamed(AppRoutes.login);
 
+  void navigateToNewsfeed() => _router.goNamed(AppRoutes.newsFeed);
+
   void back() => _router.pop();
 
   bool canGoBack() => _router.canPop();

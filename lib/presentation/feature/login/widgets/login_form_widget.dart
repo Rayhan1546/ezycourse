@@ -3,6 +3,7 @@ import 'package:ezycourse/core/widgets/app_primary_button.dart';
 import 'package:ezycourse/core/widgets/app_text_field.dart';
 import 'package:ezycourse/presentation/feature/login/viewmodel/login_states.dart';
 import 'package:ezycourse/presentation/feature/login/viewmodel/login_view_model.dart';
+import 'package:ezycourse/presentation/navigation/app_navigator.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -58,7 +59,9 @@ class _LoginFormWidgetState extends State<LoginFormWidget> {
             SnackBar(content: Text(state.message)),
           );
         }
-        // TODO: navigate on LoginSuccess
+        if (state is LoginSuccess) {
+          AppNavigator().navigateToNewsfeed();
+        }
       },
       builder: (context, state) {
         final isLoading = state is LoginLoading;

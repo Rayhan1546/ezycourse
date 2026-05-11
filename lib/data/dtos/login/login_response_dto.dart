@@ -7,9 +7,18 @@ class LoginResponseDto {
   const LoginResponseDto({required this.type, required this.token});
 
   factory LoginResponseDto.fromJson(Map<String, dynamic> json) {
+    final data = json['data'] as Map<String, dynamic>?;
+    
+    if (data != null) {
+      return LoginResponseDto(
+        type: data['type'] as String? ?? 'Bearer',
+        token: data['token'] as String? ?? data['access_token'] as String,
+      );
+    }
+    
     return LoginResponseDto(
-      type: json['type'] as String,
-      token: json['token'] as String,
+      type: json['type'] as String? ?? 'Bearer',
+      token: json['token'] as String? ?? json['access_token'] as String,
     );
   }
 

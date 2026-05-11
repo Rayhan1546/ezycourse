@@ -11,7 +11,9 @@ class LoginRepositoryImpl implements LoginRepository {
   @override
   Future<bool> login({required String email, required String password}) async {
     final dto = await _loginApiService.login(email: email, password: password);
+
     await _secureTokenManager.saveValue(dto.toEntity());
+
     return true;
   }
 }

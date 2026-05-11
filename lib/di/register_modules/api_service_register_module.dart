@@ -2,6 +2,8 @@ import 'package:ezycourse/data/datasource/local/secure_storage/secure_token_mana
 import 'package:ezycourse/data/datasource/remote/api_client/ezycourse_api_client.dart';
 import 'package:ezycourse/data/datasource/remote/api_service/login_api_service/login_api_service.dart';
 import 'package:ezycourse/data/datasource/remote/api_service/login_api_service/login_api_service_impl.dart';
+import 'package:ezycourse/data/datasource/remote/api_service/newsfeed_api_service/newsfeed_api_service.dart';
+import 'package:ezycourse/data/datasource/remote/api_service/newsfeed_api_service/newsfeed_api_service_impl.dart';
 import 'package:ezycourse/di/di_module/di_module.dart';
 
 class ApiServiceRegisterModule {
@@ -16,6 +18,10 @@ class ApiServiceRegisterModule {
 
     diModule.registerLazySingletonFunc<LoginApiService>(
       () => LoginApiServiceImpl(locator.get<EzyCourseApiClient>()),
+    );
+
+    diModule.registerLazySingletonFunc<NewsfeedApiService>(
+      () => NewsfeedApiServiceImpl(locator.get<EzyCourseApiClient>()),
     );
   }
 }
