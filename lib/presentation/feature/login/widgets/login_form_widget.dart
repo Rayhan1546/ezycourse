@@ -19,13 +19,27 @@ class _LoginFormWidgetState extends State<LoginFormWidget> {
   bool _rememberMe = false;
 
   @override
+  void initState() {
+    super.initState();
+    _emailController.addListener(_onFieldChanged);
+    _passwordController.addListener(_onFieldChanged);
+  }
+
+  void _onFieldChanged() {
+    context.read<LoginViewModel>().onFormChanged(
+      email: _emailController.text,
+      password: _passwordController.text,
+    );
+  }
+
+  @override
   void dispose() {
     _emailController.dispose();
     _passwordController.dispose();
     super.dispose();
   }
 
-  void _onLoginPressed(BuildContext context) {
+  void _onLoginPressed() {
     context.read<LoginViewModel>().login(
       email: _emailController.text.trim(),
       password: _passwordController.text,
@@ -95,7 +109,7 @@ class _LoginFormWidgetState extends State<LoginFormWidget> {
                 AppPrimaryButton(
                   label: 'Login',
                   isLoading: isLoading,
-                  onPressed: isLoading ? null : () => _onLoginPressed(context),
+                  onPressed: state.canLogin && !isLoading ? _onLoginPressed : null,
                 ),
               ],
             ),

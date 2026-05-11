@@ -5,18 +5,26 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 class LoginViewModel extends Cubit<LoginState> {
   final LoginRepository _loginRepository;
 
-  LoginViewModel(this._loginRepository) : super(LoginInitial());
+  LoginViewModel(this._loginRepository) : super(const LoginInitial());
+
+  void onFormChanged({required String email, required String password}) {
+    if (state is LoginLoading) return;
+
+    final canLogin = email.trim().isNotEmpty && password.isNotEmpty;
+
+    if (state.canLogin == canLogin) return;
+
+    emit(LoginInitial(canLogin: canLogin));
+  }
 
   Future<void> login({required String email, required String password}) async {
-    emit(LoginLoading());
+    emit(LoginLoading(canLogin: state.canLogin));
+
     try {
-      await _loginRepository.login(
-        email: email.trim(),
-        password: password.trim(),
-      );
-      emit(LoginSuccess());
+      await _loginRepository.login(email: email.trim(), password: password);
+      emit(const LoginSuccess());
     } catch (e) {
-      emit(LoginFailure(e.toString()));
+      emit(LoginFailure(e.toString(), canLogin: true));
     }
   }
 }
