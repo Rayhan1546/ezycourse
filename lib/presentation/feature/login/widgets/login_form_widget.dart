@@ -60,7 +60,9 @@ class _LoginFormWidgetState extends State<LoginFormWidget> {
           );
         }
         if (state is LoginSuccess) {
-          AppNavigator().navigateToNewsfeed();
+          Future.delayed(const Duration(milliseconds: 500), () {
+            AppNavigator().navigateToNewsfeed();
+          });
         }
       },
       builder: (context, state) {

@@ -24,4 +24,10 @@ class AuthRepositoryImpl implements AuthRepository {
     } catch (_) {}
     await _secureTokenManager.delete();
   }
+
+  @override
+  Future<bool> isLoggedIn() async {
+    final token = await _secureTokenManager.getValue();
+    return token != null && token.isAuthenticated;
+  }
 }

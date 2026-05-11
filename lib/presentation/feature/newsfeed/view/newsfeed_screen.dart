@@ -79,12 +79,6 @@ class _NewsfeedScreenState extends State<NewsfeedScreen> {
             icon: const Icon(Icons.menu, color: Colors.white),
             onPressed: () {},
           ),
-          actions: [
-            IconButton(
-              icon: const Icon(Icons.logout, color: Colors.white),
-              onPressed: _handleLogout,
-            ),
-          ],
         ),
         body: BlocBuilder<NewsfeedViewModel, NewsfeedState>(
           builder: (context, state) {

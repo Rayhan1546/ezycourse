@@ -3,9 +3,9 @@ import 'package:ezycourse/presentation/feature/login/viewmodel/login_states.dart
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class LoginViewModel extends Cubit<LoginState> {
-  final AuthRepository _loginRepository;
+  final AuthRepository _authRepository;
 
-  LoginViewModel(this._loginRepository) : super(const LoginInitial());
+  LoginViewModel(this._authRepository) : super(const LoginInitial());
 
   void onFormChanged({required String email, required String password}) {
     if (state is LoginLoading) return;
@@ -21,7 +21,10 @@ class LoginViewModel extends Cubit<LoginState> {
     emit(LoginLoading(canLogin: state.canLogin));
 
     try {
-      await _loginRepository.login(email: email.trim(), password: password);
+      await _authRepository.login(
+        email: email.trim(),
+        password: password.trim(),
+      );
       emit(const LoginSuccess());
     } catch (e) {
       emit(LoginFailure(e.toString(), canLogin: true));
