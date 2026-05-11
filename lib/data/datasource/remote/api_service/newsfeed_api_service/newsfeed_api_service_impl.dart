@@ -1,7 +1,9 @@
 import 'package:dio/dio.dart';
 import 'package:ezycourse/data/datasource/remote/api_client/ezycourse_api_client.dart';
 import 'package:ezycourse/data/datasource/remote/api_service/newsfeed_api_service/newsfeed_api_service.dart';
+import 'package:ezycourse/data/dtos/newsfeed/create_post_dto.dart';
 import 'package:ezycourse/data/dtos/newsfeed/post_dto.dart';
+import 'package:ezycourse/domain/entities/newsfeed/create_post_entity.dart';
 
 class NewsfeedApiServiceImpl implements NewsfeedApiService {
   final EzyCourseApiClient _apiClient;
@@ -19,6 +21,17 @@ class NewsfeedApiServiceImpl implements NewsfeedApiService {
       }),
     );
 
-    return data.map((e) => PostDto.fromJson(e as Map<String, dynamic>)).toList();
+    return data
+        .map((e) => PostDto.fromJson(e as Map<String, dynamic>))
+        .toList();
+  }
+
+  @override
+  Future<void> createPost(CreatePostEntity entity) async {
+    await _apiClient.post<dynamic>(
+      'teacher/community/createFeedWithUpload',
+      queryParameters: {'': 'null'},
+      data: CreatePostDto.toFormData(entity),
+    );
   }
 }
